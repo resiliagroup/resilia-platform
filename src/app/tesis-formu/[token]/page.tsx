@@ -601,8 +601,8 @@ export default function TesisFormuPage() {
 
         {/* ── ADIM 0 — Tesis Kimlik & Konum ── */}
         {adim === 0 && (() => {
-          const TEMEL = ['E01','E03','E04','E10','E12','E13','E16','E15','E36']
-          const ORTA  = [...TEMEL, 'E02','E09','E11','E14','E17','E18','E19','E20','E26','E28']
+          const TEMEL = ['E01','E03','E04','E10','E12','E13','E16','E15','E36','E40','E42','E43','E45','E46']
+          const ORTA  = [...TEMEL, 'E02','E09','E11','E14','E17','E18','E19','E20','E26','E28','E37','E38','E39','E41','E44','E47']
           const aktifEnvanter = (!tehlikeSinifi || tehlikeSinifi.sinif === 3
             ? TESIS_ENVANTER.filter(a => TEMEL.includes(a.kod))
             : tehlikeSinifi.sinif === 2
@@ -986,16 +986,17 @@ function BolumSoru({
     const prefix = kodPrefix(liste[0]?.kod ?? '')
     const maxN = SINIF_LIMIT[prefix]?.[sinif]
     if (!maxN) return liste
-    return liste.filter(s => kodNo(s.kod) <= maxN)
+    return liste.filter(s => s.sa_ady || kodNo(s.kod) <= maxN)
   }
 
   // Tehlike sınıfına göre gösterilecek sorular
   const gosterilenler = (() => {
     if (tehlikeSinifi?.sinif === 1) return sorular               // Çok Tehlikeli: hepsi
     if (tehlikeSinifi?.sinif === 3) return sinifFiltre(sorular)  // Az Tehlikeli: count limit
-    if (tehlikeSinifi?.sinif === 2) {                            // Tehlikeli: count limit + adaptif
+    if (tehlikeSinifi?.sinif === 2) {
       const capped = sinifFiltre(sorular)
-      return detayliMod ? capped : capped.filter(s => s.kritik)
+      const kisa = detayliMod ? capped : capped.filter(s => s.kritik || s.sa_ady)
+      return kisa
     }
     return detayliMod ? sorular : kritikler                      // default: adaptif
   })()

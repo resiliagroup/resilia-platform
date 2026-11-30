@@ -6,7 +6,9 @@
 //           İSG Kanunu 6331 · Büyük Endüstriyel Kazalar Yönetmeliği
 //           Binaların Yangından Korunması Yönetmeliği · ISO 50001
 //           ISO 27001/27031 · ISO 28000:2022 · BS ISO 22316:2017
-//  Toplam: ~120 soru — T:20, S:22, Y:50, HRO:12 (sinif bazlı gösterim)
+//  Toplam: 126 soru — T:26, S:28, Y:60, HRO:12
+//  SA-ADY-2026 kontrol listesinden eksik kalan tehlike, yapısal olmayan
+//  eleman, tehlikeli madde, toplanma ve destek kalemleri eklidir.
 // ═══════════════════════════════════════════════════════════════
 
 import type { Soru } from './sorular'
@@ -15,6 +17,7 @@ export type { Soru }
 export type SoruSanayi = Soru & {
   boyut: 'H' | 'F' | 'E' | 'C' | 'HRO'
   natech_flag?: boolean
+  sa_ady?: boolean
   siniflar: (1 | 2 | 3)[]   // hangi tehlike sınıflarında gösterilsin
   mevzuat: string[]          // dayandığı mevzuat/standart referansları
   kategori: 'insan' | 'mekan' | 'proses' | 'cevre' | 'ekonomi'
@@ -1419,6 +1422,163 @@ export const SORULAR_SANAYI: SoruSanayi[] = [
       'Düzenli güvenlik kültürü anketi, sonuçlar yönetim tarafından gözden geçiriliyor ve eylem planına dönüşüyor',
     ],
   },
+
+  {
+    kod: 'T21', bolum: 'TEHLİKE', boyut: 'H', agirlik: 3, kritik: false, ters: true, sa_ady: true,
+    siniflar: [1, 2, 3], kategori: 'cevre',
+    mevzuat: ['SA-ADY-2026', 'AFAD AADY 2025'],
+    soru: 'Tesisin bulunduğu yamaçta heyelan veya toprak kayması tehlikesi nedir?',
+    rehber: ['Düz ve stabil zemin', 'Düşük eğim, bilinen kayma yok', 'Eğimli parsel veya dolgu zemin', 'Aktif heyelan alanı veya şev hemen bitişiğinde'],
+  },
+  {
+    kod: 'T22', bolum: 'TEHLİKE', boyut: 'H', agirlik: 3, kritik: false, ters: true, sa_ady: true,
+    siniflar: [1, 2, 3], kategori: 'cevre',
+    mevzuat: ['SA-ADY-2026', 'Elektrik İç Tesisleri Yönetmeliği'],
+    soru: 'Yıldırım düşmesi tesisin çatısı, bacası veya dış tesisatı için ne kadar olası?',
+    rehber: ['Alçak ve korumalı çevre', 'Çevre yapılardan yüksek değil', 'Çatı veya baca çevreden yüksek', 'Yalnız ve yüksek yapı, yıldırım izi veya sık fırtına'],
+  },
+  {
+    kod: 'T23', bolum: 'TEHLİKE', boyut: 'H', agirlik: 3, kritik: false, ters: true, sa_ady: true,
+    siniflar: [1, 2, 3], kategori: 'cevre',
+    mevzuat: ['SA-ADY-2026'],
+    soru: 'Fırtına, hortum veya şiddetli rüzgar çatı, cephe ve dış ekipmanı ne kadar tehdit eder?',
+    rehber: ['Korunaklı konum', 'Seyrek kuvvetli rüzgar', 'Çatı veya sundurma rüzgara açık', 'Geçmişte çatı veya cephe uçması var'],
+  },
+  {
+    kod: 'T24', bolum: 'TEHLİKE', boyut: 'H', agirlik: 2, kritik: false, ters: true, sa_ady: true,
+    siniflar: [1, 2, 3], kategori: 'cevre',
+    mevzuat: ['SA-ADY-2026', 'TBDY 2018'],
+    soru: 'Kar yükü veya buzlanma çatı, saçak ve açık saha operasyonunu ne kadar keser?',
+    rehber: ['Kar yükü yok denecek kadar az', 'Kısa süreli, çatı hesabında var', 'Çatıda birikme veya saçak buzlanması oluyor', 'Çatı çökmesi veya saha kapanması yaşandı'],
+  },
+  {
+    kod: 'T25', bolum: 'TEHLİKE', boyut: 'H', agirlik: 3, kritik: false, ters: true, sa_ady: true,
+    siniflar: [1, 2, 3], kategori: 'ekonomi',
+    mevzuat: ['SA-ADY-2026'],
+    soru: 'Kuraklık veya şebeke suyu kesintisi üretimi ne kadar durdurur?',
+    rehber: ['Su kesintisi üretimi durdurmaz', 'Kısa kesinti stokla geçilir', 'Birkaç saatte proses durur', 'Susuz üretim mümkün değil, yedek depo yok'],
+  },
+  {
+    kod: 'T26', bolum: 'TEHLİKE', boyut: 'H', agirlik: 3, kritik: false, ters: true, sa_ady: true,
+    siniflar: [1, 2, 3], kategori: 'insan',
+    mevzuat: ['SA-ADY-2026', 'İSG Kanunu 6331'],
+    soru: 'Salgın halinde vardiyanın aynı anda çökme ihtimali nedir?',
+    rehber: ['İş bölünebilir, uzaktan veya seyreltilmiş vardiya mümkün', 'Kısa devamsızlık tolere edilir', 'Kritik istasyonlar tek ekibe bağlı', 'Aynı servis ve aynı soyunma ile tüm vardiya durur'],
+  },
+
+  {
+    kod: 'S23', bolum: 'KIRILGANLIK', boyut: 'F', agirlik: 4, kritik: true, ters: true, sa_ady: true,
+    siniflar: [1, 2, 3], kategori: 'mekan',
+    mevzuat: ['SA-ADY-2026', 'TBDY 2018'],
+    soru: 'Asma tavan, aydınlatma, cam cephe, parapet veya tabela depremde düşebilir mi?',
+    rehber: ['Sabitlenmiş ve hafif', 'Kısmen sabit, düşen parça sınırlı', 'Geniş asma tavan veya camsı cephe sabit değil', 'İnsanların üstünde sabitlenmemiş ağır eleman var'],
+  },
+  {
+    kod: 'S24', bolum: 'KIRILGANLIK', boyut: 'F', agirlik: 4, kritik: true, ters: true, sa_ady: true,
+    siniflar: [1, 2, 3], kategori: 'mekan',
+    mevzuat: ['SA-ADY-2026'],
+    soru: 'Raf, dolap, pano ve makineler zemine veya duvara bağlı mı, yoksa devrilebilir mi?',
+    rehber: ['Ankrajlı', 'Çoğu ankrajlı, birkaç eksik', 'Yüksek raf veya pano serbest', 'Devir riski çıkış yolunu kapatır'],
+  },
+  {
+    kod: 'S25', bolum: 'KIRILGANLIK', boyut: 'F', agirlik: 4, kritik: true, ters: true, sa_ady: true,
+    siniflar: [1, 2, 3], kategori: 'cevre', natech_flag: true,
+    mevzuat: ['SA-ADY-2026', 'Büyük Endüstriyel Kazalar Yönetmeliği'],
+    soru: 'Tehlikeli madde miktarı ve kabı, sızıntıyı ikincil bir kapta tutabilecek durumda mı?',
+    rehber: ['Tehlikeli madde yok veya ikincil kap yeterli', 'Az miktar, kap kısmen uygun', 'Miktar artmış, ikincil kap yok', 'Tank veya varil çıkış yoluna yakın, kap yok'],
+  },
+  {
+    kod: 'S26', bolum: 'KIRILGANLIK', boyut: 'F', agirlik: 4, kritik: true, ters: true, sa_ady: true,
+    siniflar: [1, 2, 3], kategori: 'insan',
+    mevzuat: ['SA-ADY-2026', 'Binaların Yangından Korunması Hakkında Yönetmelik'],
+    soru: 'Toplanma alanı dar, işaretsiz veya afet anında ulaşılamaz mı?',
+    rehber: ['İşaretli, bina yüksekliğinden uzak, yeterince geniş', 'Var ama işaret zayıf', 'Binaya bitişik veya araç yolunda', 'Tanımlı toplanma alanı yok'],
+  },
+  {
+    kod: 'S27', bolum: 'KIRILGANLIK', boyut: 'F', agirlik: 3, kritik: false, ters: true, sa_ady: true,
+    siniflar: [1, 2, 3], kategori: 'proses',
+    mevzuat: ['SA-ADY-2026'],
+    soru: 'Jeneratör yakıtı kritik süreyi karşılamadan biter mi?',
+    rehber: ['Yakıt en az 24 saat', '8–24 saat', '8 saatten kısa', 'Jeneratör var, yakıt yok veya jeneratör yok'],
+  },
+  {
+    kod: 'S28', bolum: 'KIRILGANLIK', boyut: 'F', agirlik: 3, kritik: false, ters: true, sa_ady: true,
+    siniflar: [1, 2, 3], kategori: 'insan',
+    mevzuat: ['SA-ADY-2026'],
+    soru: 'Elektrik, mekanik, doğalgaz veya sevkiyat tek kişiye mi bağlı?',
+    rehber: ['Yedek kişi veya sözleşmeli ekip var', 'Bir boşluk var, diğerleri yedekli', 'İki kritik iş tek kişide', 'Arıza veya tahliye tek kişi olmadan yürümüyor'],
+  },
+
+  {
+    kod: 'Y51', bolum: 'KAPASİTE', boyut: 'C', agirlik: 5, kritik: true, ters: false, sa_ady: true,
+    siniflar: [1, 2, 3], kategori: 'mekan',
+    mevzuat: ['SA-ADY-2026', 'TBDY 2018'],
+    soru: 'Binanın güncel deprem performans analizi var mı?',
+    rehber: ['Yok', 'Eski veya eksik', 'Var, son yönetmeliğe göre değil', 'Var, TBDY 2018 veya sonrasına göre güncel'],
+  },
+  {
+    kod: 'Y52', bolum: 'KAPASİTE', boyut: 'C', agirlik: 4, kritik: true, ters: false, sa_ady: true,
+    siniflar: [1, 2, 3], kategori: 'mekan',
+    mevzuat: ['SA-ADY-2026', 'Elektrik İç Tesisleri Yönetmeliği'],
+    soru: 'Paratoner ve periyodik topraklama ölçümü var mı?',
+    rehber: ['İkisi de yok', 'Biri var, ölçüm yok', 'Var, ölçüm iki yıldan eski', 'Var ve ölçüm güncel'],
+  },
+  {
+    kod: 'Y53', bolum: 'KAPASİTE', boyut: 'C', agirlik: 4, kritik: true, ters: false, sa_ady: true,
+    siniflar: [1, 2, 3], kategori: 'mekan',
+    mevzuat: ['SA-ADY-2026', 'Binaların Yangından Korunması Hakkında Yönetmelik'],
+    soru: 'Yangın pompası, hidrant ve duman tahliyesi ayrı ayrı çalışır durumda mı?',
+    rehber: ['Yok', 'Yalnızca söndürme tüpü var', 'Pompa veya hidrant var, duman tahliyesi yok', 'Pompa, hidrant ve duman tahliyesi testli'],
+  },
+  {
+    kod: 'Y54', bolum: 'KAPASİTE', boyut: 'C', agirlik: 4, kritik: true, ters: false, sa_ady: true,
+    siniflar: [1, 2, 3], kategori: 'cevre', natech_flag: true,
+    mevzuat: ['SA-ADY-2026', 'SEA Yönetmeliği'],
+    soru: 'Tehlikeli madde envanteri miktar, depolama şekli ve güvenlik bilgi formu ile güncel mi?',
+    rehber: ['Liste yok', 'Madde adları var, miktar yok', 'Miktar var, formlar eksik', 'Madde, miktar, depolama ve formlar güncel'],
+  },
+  {
+    kod: 'Y55', bolum: 'KAPASİTE', boyut: 'C', agirlik: 4, kritik: true, ters: false, sa_ady: true,
+    siniflar: [1, 2, 3], kategori: 'insan',
+    mevzuat: ['SA-ADY-2026'],
+    soru: 'Toplanma alanı işaretli mi, sığınma gereken tesiste güvenli oda tanımlı mı?',
+    rehber: ['Toplanma alanı yok', 'Alan var, işaret yok', 'İşaretli alan var, güvenli oda gerekmiyor veya eksik', 'İşaretli alan var, gerekiyorsa güvenli oda da tanımlı'],
+  },
+  {
+    kod: 'Y56', bolum: 'KAPASİTE', boyut: 'C', agirlik: 3, kritik: false, ters: false, sa_ady: true,
+    siniflar: [1, 2, 3], kategori: 'proses',
+    mevzuat: ['SA-ADY-2026'],
+    soru: 'Jeneratör yakıtı, tesisin kritik çalışma süresini karşılıyor mu?',
+    rehber: ['Jeneratör veya yakıt yok', 'Birkaç saat', 'Bir vardiya', 'En az 24 saat ve yakıt ikmali yazılı'],
+  },
+  {
+    kod: 'Y57', bolum: 'KAPASİTE', boyut: 'C', agirlik: 4, kritik: true, ters: false, sa_ady: true,
+    siniflar: [1, 2, 3], kategori: 'insan',
+    mevzuat: ['SA-ADY-2026'],
+    soru: 'Tahliye ekibi ve haberleşme görevlisi, yedekleriyle yazılı mı?',
+    rehber: ['Yazılı ekip yok', 'İsim var, yedek yok', 'Ekip ve yedek var, haberleşme tek kanal', 'Ekip, yedek ve iki haberleşme kanalı yazılı'],
+  },
+  {
+    kod: 'Y58', bolum: 'KAPASİTE', boyut: 'C', agirlik: 3, kritik: false, ters: false, sa_ady: true,
+    siniflar: [1, 2, 3], kategori: 'proses',
+    mevzuat: ['SA-ADY-2026'],
+    soru: 'Elektrik, iklimlendirme ve doğalgaz için ulaşılabilir teknik kişi var mı?',
+    rehber: ['Yok', 'Yalnızca arıza halinde dış servis', 'Sözleşmeli ekip, süre tanımsız', 'Tesis içi veya süresi yazılı sözleşmeli ekip'],
+  },
+  {
+    kod: 'Y59', bolum: 'KAPASİTE', boyut: 'C', agirlik: 2, kritik: false, ters: false, sa_ady: true,
+    siniflar: [1, 2, 3], kategori: 'insan',
+    mevzuat: ['SA-ADY-2026'],
+    soru: 'Sevkiyat için C veya E sınıfı ehliyetli sürücü ve iş makinesi operatörü var mı?',
+    rehber: ['Yok', 'Tek kişi, yedek yok', 'Vardiyada bir kişi', 'Vardiya yedeğiyle birlikte var'],
+  },
+  {
+    kod: 'Y60', bolum: 'KAPASİTE', boyut: 'C', agirlik: 3, kritik: false, ters: false, sa_ady: true,
+    siniflar: [1, 2, 3], kategori: 'ekonomi',
+    mevzuat: ['SA-ADY-2026'],
+    soru: 'Deprem ve makine kırılması teminatı, işyeri poliçesinde ayrı duruyor mu?',
+    rehber: ['Sigorta yok', 'Yalnızca yangın', 'Deprem var, makine kırılması yok', 'Deprem ve makine kırılması birlikte var'],
+  },
 ]
 
 // ── Bölüm filtreleri ──────────────────────────────────────────
@@ -1470,6 +1630,17 @@ export const TESIS_ENVANTER: TesisEnvanterAlani[] = [
   { kod: 'E34', label: 'Riskli Makine-Ekipman', tip: 'text', zorunlu: false },
   { kod: 'E35', label: 'Riskli Lojistik (tedarik/nakliye)', tip: 'text', zorunlu: false },
   { kod: 'E36', label: 'İşyeri Sigortası', tip: 'select', zorunlu: false, secenek: ['Yok', 'Temel (bina)', 'Kapsamlı', 'Kapsamlı + İş Durması'] },
+  { kod: 'E37', label: 'Vergi Numarası', tip: 'text', zorunlu: false },
+  { kod: 'E38', label: 'Vergi Dairesi', tip: 'text', zorunlu: false },
+  { kod: 'E39', label: 'MERSIS No', tip: 'text', zorunlu: false },
+  { kod: 'E40', label: 'Ada / Parsel', tip: 'text', zorunlu: false },
+  { kod: 'E41', label: 'Mahalle', tip: 'text', zorunlu: false },
+  { kod: 'E42', label: 'Kat Adedi', tip: 'number', zorunlu: false },
+  { kod: 'E43', label: 'Formu Dolduran', tip: 'text', zorunlu: false },
+  { kod: 'E44', label: 'Ünvanı', tip: 'text', zorunlu: false },
+  { kod: 'E45', label: 'E-posta', tip: 'text', zorunlu: false },
+  { kod: 'E46', label: 'GSM', tip: 'text', zorunlu: false },
+  { kod: 'E47', label: 'Tehlikeli Madde Özeti', tip: 'text', zorunlu: false, aciklama: 'Madde, miktar ve depolama. Yoksa "yok" yazın.' },
 ]
 
 export const DESTEK_KAPASITESI: DestekKapasite[] = [
@@ -1495,12 +1666,25 @@ export const DESTEK_KAPASITESI: DestekKapasite[] = [
   { kod: 'D20', label: 'USAR (Arama-Kurtarma) Eğitimli Personel', tip: 'number', birim: 'kişi' },
   { kod: 'D21', label: 'ISO 22301 Sertifikalı Uzman', tip: 'number', birim: 'kişi' },
   { kod: 'D22', label: 'Siber Güvenlik / OT Uzmanı', tip: 'number', birim: 'kişi' },
+  { kod: 'D23', label: 'Jeneratör Yakıt Süresi', tip: 'number', birim: 'saat' },
+  { kod: 'D24', label: 'Toplanma Alanı Kapasitesi', tip: 'number', birim: 'kişi' },
+  { kod: 'D25', label: 'Sedye', tip: 'number', birim: 'adet' },
+  { kod: 'D26', label: 'Battaniye', tip: 'number', birim: 'adet' },
+  { kod: 'D27', label: 'Tehlikeli Madde Kalemi', tip: 'number', birim: 'kalem' },
+  { kod: 'D28', label: 'Güvenlik Bilgi Formu Klasörü', tip: 'checkbox' },
+  { kod: 'D29', label: 'Tahliye Ekibi', tip: 'number', birim: 'kişi' },
+  { kod: 'D30', label: 'Elektrikçi', tip: 'number', birim: 'kişi' },
+  { kod: 'D31', label: 'Tesisatçı', tip: 'number', birim: 'kişi' },
+  { kod: 'D32', label: 'C veya E Sınıfı Sürücü', tip: 'number', birim: 'kişi' },
+  { kod: 'D33', label: 'Deprem Sigortası', tip: 'checkbox' },
+  { kod: 'D34', label: 'Makine Kırılması Sigortası', tip: 'checkbox' },
+  { kod: 'D35', label: 'Güvenli Oda / Sığınma', tip: 'checkbox' },
 ]
 
 export const SANAYI_SORU_META = {
-  toplam: 104,
-  t: 20, s: 22, y: 50, hro: 12,
-  envanter_alani: 36, destek_kalemi: 22,
+  toplam: 126,
+  t: 26, s: 28, y: 60, hro: 12,
+  envanter_alani: 47, destek_kalemi: 35,
   sinif_1_toplam: SORULAR_SANAYI.filter(s => s.siniflar.includes(1)).length,
   sinif_2_toplam: SORULAR_SANAYI.filter(s => s.siniflar.includes(2)).length,
   sinif_3_toplam: SORULAR_SANAYI.filter(s => s.siniflar.includes(3)).length,

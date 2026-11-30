@@ -58,6 +58,10 @@ const KATEGORI_MAP: Record<string, string> = {
   HRO1:'insan',HRO2:'insan',HRO3:'insan',HRO4:'proses',HRO5:'insan',
   HRO6:'proses',HRO7:'proses',HRO8:'proses',HRO9:'insan',HRO10:'proses',
   HRO11:'proses',HRO12:'insan',
+  T21:'cevre',T22:'cevre',T23:'cevre',T24:'cevre',T25:'ekonomi',T26:'insan',
+  S23:'mekan',S24:'mekan',S25:'cevre',S26:'insan',S27:'proses',S28:'insan',
+  Y51:'mekan',Y52:'mekan',Y53:'mekan',Y54:'cevre',Y55:'insan',Y56:'proses',
+  Y57:'insan',Y58:'proses',Y59:'insan',Y60:'ekonomi',
 }
 
 const SORU_METIN: Record<string, string> = Object.fromEntries(
