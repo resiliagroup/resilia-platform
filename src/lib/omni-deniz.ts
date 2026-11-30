@@ -106,8 +106,8 @@ export const KRITIK = [
 ]
 
 export const EKIP = [
-  { rol: 'Genel müdürlük', kisi: 'İSP sorumlusu', is: 'Standart, lig ve yönetim kurulu paketi' },
-  { rol: 'Risk 1', kisi: 'Tehlike ve mekan', is: 'Konum, bina, sel ve fay notu' },
-  { rol: 'Risk 2', kisi: 'Süreklilik ve dijital', is: 'BCP, DRP, kasa ve ödeme' },
-  { rol: 'Şube', kisi: 'Nöbetçi yetkili', is: 'Haftalık yürüyüş ve sekiz kritik soru' },
+  { rol: 'Omniversel', kisi: 'Risk uzmanı 1', is: 'Tehlike, kırılganlık ve bina. Sahada puanlar.' },
+  { rol: 'Omniversel', kisi: 'Risk uzmanı 2', is: 'Süreklilik, dijital, tedarik ve tatbikat.' },
+  { rol: 'DenizBank', kisi: 'Şube yetkilisi', is: 'Ekip, ekipman, tahliye ve müşteri duyurusu.' },
+  { rol: 'DenizBank', kisi: 'Genel müdürlük', is: 'Politika, kriz masası, bütçe ve yönetim kurulu.' },
 ]

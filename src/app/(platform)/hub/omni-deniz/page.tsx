@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import {
   SUBELER, TIPLER, BLOKLAR, KRITIK, EKIP, KATMANLAR,
@@ -12,23 +12,31 @@ const INK = '#0B1F33'
 const LINE = '#E4E8EE'
 const PAPER = '#F4F7FB'
 
-function sirala(list: Sube[]) {
-  return [...list].sort((a, b) => hazirlik(b) - hazirlik(a) || konum(a) - konum(b))
-}
-
 export default function OmniDenizPage() {
+  const [kayit, setKayit] = useState<Record<string, { hazirlik: number | null, konum: number | null }>>({})
   const [tip, setTip] = useState<Tip | 'Tümü'>('Tümü')
   const [secili, setSecili] = useState('3390')
 
-  const lig = useMemo(() => sirala(tip === 'Tümü' ? SUBELER : SUBELER.filter(s => s.tip === tip)), [tip])
+  useEffect(() => {
+    const raw = localStorage.getItem('omni-deniz-lig')
+    if (raw) setKayit(JSON.parse(raw))
+  }, [])
+
+  const puan = (s: Sube) => kayit[s.kod]?.hazirlik ?? hazirlik(s)
+  const risk = (s: Sube) => kayit[s.kod]?.konum ?? konum(s)
+
+  const lig = useMemo(() => {
+    const liste = tip === 'Tümü' ? SUBELER : SUBELER.filter(s => s.tip === tip)
+    return [...liste].sort((a, b) => puan(b) - puan(a) || risk(a) - risk(b))
+  }, [tip, kayit])
   const sube = SUBELER.find(s => s.kod === secili) ?? lig[0]
   const katman = katmanSkor(sube)
-  const ort = Math.round(SUBELER.reduce((a, s) => a + hazirlik(s), 0) / SUBELER.length)
-  const lider = sirala(SUBELER)[0]
+  const ort = Math.round(SUBELER.reduce((a, s) => a + puan(s), 0) / SUBELER.length)
+  const lider = [...SUBELER].sort((a, b) => puan(b) - puan(a))[0]
 
   const tipOrt = TIPLER.map(t => {
     const grup = SUBELER.filter(s => s.tip === t)
-    const h = Math.round(grup.reduce((a, s) => a + hazirlik(s), 0) / grup.length)
+    const h = Math.round(grup.reduce((a, s) => a + puan(s), 0) / grup.length)
     return { t, h, n: grup.length }
   }).sort((a, b) => b.h - a.h)
 
@@ -43,8 +51,8 @@ export default function OmniDenizPage() {
               Şube hazırlık ligi. Sıra, deprem konumuna göre değil. Şubenin kapatabildiği işe göre.
             </p>
           </div>
-          <Link href="/hub/form/banking" style={{ color: 'white', fontSize: 13, border: '1px solid rgba(255,255,255,.35)', padding: '8px 12px', borderRadius: 8, textDecoration: 'none' }}>
-            HIFYEA formu
+          <Link href="/hub/omni-deniz/form" style={{ color: 'white', fontSize: 13, background: 'rgba(255,255,255,.14)', padding: '8px 12px', borderRadius: 8, textDecoration: 'none' }}>
+            69 soruluk giriş
           </Link>
         </div>
       </header>
@@ -91,7 +99,7 @@ export default function OmniDenizPage() {
               </thead>
               <tbody>
                 {lig.map((s, i) => {
-                  const p = hazirlik(s)
+                  const p = puan(s)
                   const band = bant(p)
                   const on = s.kod === sube.kod
                   return (
@@ -104,7 +112,7 @@ export default function OmniDenizPage() {
                       <td style={{ padding: '11px 12px', fontVariantNumeric: 'tabular-nums' }}>{s.kod}</td>
                       <td style={{ padding: '11px 12px' }}>{s.tip}</td>
                       <td style={{ padding: '11px 12px', fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{p}</td>
-                      <td style={{ padding: '11px 12px', color: '#5C6B7A', fontVariantNumeric: 'tabular-nums' }}>{konum(s)}</td>
+                      <td style={{ padding: '11px 12px', color: '#5C6B7A', fontVariantNumeric: 'tabular-nums' }}>{risk(s)}{kayit[s.kod] ? ' · form' : ''}</td>
                       <td style={{ padding: '11px 12px', color: BANT_RENK[band], fontWeight: 650 }}>{band}</td>
                     </tr>
                   )
@@ -119,8 +127,8 @@ export default function OmniDenizPage() {
               <div style={{ fontSize: 22, fontWeight: 650, letterSpacing: '-0.03em' }}>{sube.ad}</div>
               <div style={{ fontSize: 13, color: '#5C6B7A', marginBottom: 12 }}>{sube.kod} · {sube.tip} · {sube.ilce}</div>
               <div style={{ display: 'flex', gap: 16, marginBottom: 14 }}>
-                <div><b style={{ fontSize: 28 }}>{hazirlik(sube)}</b><div style={{ fontSize: 12, color: '#5C6B7A' }}>Hazırlık</div></div>
-                <div><b style={{ fontSize: 28 }}>{konum(sube)}</b><div style={{ fontSize: 12, color: '#5C6B7A' }}>Konum riski</div></div>
+                <div><b style={{ fontSize: 28 }}>{puan(sube)}</b><div style={{ fontSize: 12, color: '#5C6B7A' }}>Hazırlık</div></div>
+                <div><b style={{ fontSize: 28 }}>{risk(sube)}</b><div style={{ fontSize: 12, color: '#5C6B7A' }}>Konum riski</div></div>
               </div>
               {katman.map((v, i) => (
                 <div key={KATMANLAR[i]} style={{ display: 'grid', gridTemplateColumns: '92px 1fr 28px', gap: 8, alignItems: 'center', marginTop: 5 }}>
@@ -151,7 +159,7 @@ export default function OmniDenizPage() {
           <div style={{ background: 'white', border: `1px solid ${LINE}`, borderRadius: 14, padding: 16 }}>
             <h2 style={{ margin: '0 0 4px', fontSize: 18 }}>denizWatch</h2>
             <p style={{ margin: '0 0 12px', fontSize: 13, color: '#3E4C59', lineHeight: 1.5 }}>
-              FEMA mahalle nöbetinin banka hali. Dört kişi, bir küme. Şube yetkilisi her hafta döner. Diğer üçü sabit kalır.
+              FEMA mahalle nöbetinin banka hali. İki risk uzmanı Omniversel ekibinden. Şube yetkilisi ve genel müdürlük DenizBank’tan.
             </p>
             <div className="dn-team">
               {EKIP.map(e => (

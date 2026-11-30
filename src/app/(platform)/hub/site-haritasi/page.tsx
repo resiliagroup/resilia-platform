@@ -31,6 +31,7 @@ const KATEGORILER = [
       { url: '/hub/omnivendor', baslik: 'omniVENDOR', erisim: 'login' },
       { url: '/hub/form/banking', baslik: 'Bankacılık Formu', erisim: 'login' },
       { url: '/hub/omni-deniz', baslik: 'omniDeniz Lig', erisim: 'login' },
+      { url: '/hub/omni-deniz/form', baslik: 'omniDeniz Giriş', erisim: 'login' },
       { url: '/hub/form/industrial', baslik: 'Sanayi Formu', erisim: 'login' },
       { url: '/hub/admin/import', baslik: 'Toplu Import', erisim: 'admin' },
       { url: '/hub/admin/matrix', baslik: 'Matris Editörü', erisim: 'admin' },
