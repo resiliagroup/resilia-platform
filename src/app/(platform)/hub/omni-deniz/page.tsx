@@ -51,9 +51,14 @@ export default function OmniDenizPage() {
               Şube hazırlık ligi. Sıra, deprem konumuna göre değil. Şubenin kapatabildiği işe göre.
             </p>
           </div>
-          <Link href="/hub/omni-deniz/form" style={{ color: 'white', fontSize: 13, background: 'rgba(255,255,255,.14)', padding: '8px 12px', borderRadius: 8, textDecoration: 'none' }}>
-            69 soruluk giriş
-          </Link>
+          <div style={{ display: 'flex', gap: 8 }}>
+            <Link href="/hub/omni-deniz/form" style={{ color: 'white', fontSize: 13, background: 'rgba(255,255,255,.14)', padding: '8px 12px', borderRadius: 8, textDecoration: 'none' }}>
+              69 soru
+            </Link>
+            <Link href="/hub/omni-deniz/dedis" style={{ color: 'white', fontSize: 13, border: '1px solid rgba(255,255,255,.35)', padding: '8px 12px', borderRadius: 8, textDecoration: 'none' }}>
+              DEDIS formu
+            </Link>
+          </div>
         </div>
       </header>
 
